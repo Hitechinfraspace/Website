@@ -29,7 +29,7 @@ const timelineData = [
     year: "05",
     title: "Company Expansion",
     description:
-      "Hi-Tech Construction expanded into roads, drainage, water supply, and civic infrastructure across multiple states.",
+      "Hi-Tech Infraspace expanded into roads, drainage, water supply, and civic infrastructure across multiple states.",
   },
   {
     year: "06",

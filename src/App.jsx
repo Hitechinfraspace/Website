@@ -40,11 +40,14 @@ import {
   Earth
 } from 'lucide-react';
 import './web design.css';
-import logo from './assets/Logo (Light).png';
+import logo from './assets/Logo Icon.png';
 import FounderTimeline from './FounderTimeline';
 import ClientSection from "./ClientSection";
 import AboutBook from "./AboutBook";
 import { ScrollScrubHero, ScrollReveal } from "./ScrollAnimations";
+import CapabilitiesScrollSection from "./CapabilitiesScrollSection";
+import MissionObjectives from "./MissionObjectives";
+import OurVisionSection from "./OurVisionSection";
 
 const apiKey = ""; // Managed by environment
 
@@ -85,10 +88,10 @@ const App = () => {
     let retries = 0;
     const maxRetries = 5;
     
-    let systemPrompt = "You are the Hi-Tech Construction AI Consultant. Professional, technical, and concise.";
+    let systemPrompt = "You are the Hi-Tech Infraspace AI Consultant. Professional, technical, and concise.";
     
     if (type === 'analysis') {
-      systemPrompt = "You are a Government Bid Specialist for Hi-Tech Construction. Analyze the project solicitation and provide a 3-bullet point feasibility summary focusing on compliance, technical complexity, and strategic alignment.";
+      systemPrompt = "You are a Government Bid Specialist for Hi-Tech Infraspace. Analyze the project solicitation and provide a 3-bullet point feasibility summary focusing on compliance, technical complexity, and strategic alignment.";
     } else if (type === 'insight') {
       systemPrompt = "You are a Technical Engineering Specialist. Explain the following construction technology or method in simple yet professional terms for a government stakeholder. Focus on ROI and durability.";
     }
@@ -137,46 +140,40 @@ const App = () => {
     callGemini(msg);
   };
 
-  // --- UI Components ---
-
   const Navbar = () => (
-   // <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm w-full">
-    // <nav className="bg-white border-b border-slate-200 fixed top-0 left-0 w-full z-50 shadow-sm">
-    <nav className="bg-white border-b border-slate-200 fixed top-0 left-0 w-full z-50 shadow-sm">
-     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-3 cursor-pointer shrink-0" onClick={() => setCurrentPage('home')}>
-           {/* style={{ backgroundColor: brandColor }} */}
-            <div className="p-1.5 rounded-lg text-white" >
-              {/* <Cpu className="h-6 w-6 md:h-7 md:w-7" /> */}
+    <nav className="site-navbar fixed top-0 left-0 w-full z-50">
+     <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex justify-between items-center h-[82px]">
+          <div className="navbar-brand flex items-center gap-3 cursor-pointer shrink-0" onClick={() => setCurrentPage('home')}>
+            <div className="navbar-logo-wrap flex items-center justify-center rounded-xl" >
               <img 
                 src={logo} 
-                alt="Hi-Tech Construction Logo" 
-                className="h-16 w-auto rounded-lg object-contain"
+                alt="Hi-Tech Infraspace Logo" 
+                className="h-[52px] w-[52px] rounded-lg object-contain"
               />
             </div>
-            <div>
-              <span className="text-xl md:text-2xl font-black tracking-tighter text-slate-900 uppercase italic">
-                Hi-Tech<span style={{ color: brandColor }}> Construction</span>
+            <div className="leading-none">
+              <span className="navbar-brand-name block text-lg md:text-[21px] text-slate-900 uppercase">
+                Hi-Tech <span style={{ color: brandColor }}>Infraspace</span>
               </span>
-              <p className="hidden xs:block text-[8px] md:text-[9px] tracking-[0.2em] text-slate-500 font-bold uppercase">Government Infrastructure Systems</p>
+              <p className="navbar-brand-tagline hidden sm:block mt-1 text-[8px] md:text-[9px] text-slate-500 uppercase"></p>
             </div>
           </div>
           
-          <div className="hidden lg:flex items-center space-x-8 text-xs font-bold uppercase tracking-widest">
-            {['home', 'projects', 'services', 'about'].map((page) => (
+          <div className="hidden lg:flex items-center gap-1">
+            {['home', 'projects', 'services', 'about', 'contact'].map((page) => (
               <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
-                className={`transition-all duration-300 h-10 px-4 inline-flex items-center justify-center border-2 rounded-md text-xs font-bold uppercase tracking-widest ${currentPage === page ? 'border-[#117072]' : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-[#55f0f2]'}`}
-                style={{ color: currentPage === page ? brandColor : '' }}
+                className={`navbar-link ${currentPage === page ? 'navbar-link-active' : ''}`}
+                style={{ color: currentPage === page ? brandColor : undefined }}
               >
                 {page}
               </button>
             ))}
             <button 
               onClick={() => setIsAiOpen(true)}
-              className="flex items-center gap-2 text-white px-4 py-2.5 rounded-sm shadow-lg hover:brightness-110 transition-all active:scale-95 whitespace-nowrap"
+              className="navbar-ai-button ml-3 flex items-center gap-2 text-white px-5 py-3 rounded-full whitespace-nowrap"
               style={{ backgroundColor: brandColor }}
             >
               <Sparkles className="h-4 w-4" /> AI Consultant
@@ -184,22 +181,21 @@ const App = () => {
           </div>
 
           <div className="lg:hidden flex items-center">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-600 outline-none">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="navbar-mobile-toggle p-2.5 text-slate-700 outline-none" aria-label="Toggle navigation">
               {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </div>
       </div>
       
-      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 animate-in slide-in-from-top duration-300 overflow-hidden">
-          <div className="flex flex-col p-4 space-y-4 text-sm font-bold uppercase tracking-widest">
-            {['home', 'projects', 'services', 'about'].map((page) => (
+        <div className="navbar-mobile-menu lg:hidden animate-in slide-in-from-top duration-300 overflow-hidden">
+          <div className="max-w-[90rem] mx-auto flex flex-col px-4 py-4 space-y-2">
+            {['home', 'projects', 'services', 'about', 'contact'].map((page) => (
               <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
-                className={`text-left py-2 border-l-4 pl-3 ${currentPage === page ? 'border-[#117072] bg-slate-50' : 'border-transparent text-slate-500'}`}
+                className={`navbar-mobile-link text-left py-3 px-4 rounded-lg ${currentPage === page ? 'bg-teal-50 border-l-4 border-[#117072]' : 'border-l-4 border-transparent text-slate-500'}`}
                 style={{ color: currentPage === page ? brandColor : '' }}
               >
                 {page}
@@ -239,6 +235,7 @@ const App = () => {
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('projects')}>Projects</li>
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('services')}>Services</li>
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('about')}>About</li>
+            <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('contact')}>Contact Us</li>
           </ul>
         </div>
         <div>
@@ -258,7 +255,7 @@ const App = () => {
             </li>
             <li className="flex items-center space-x-3">
               <Mail className="h-4 w-4 shrink-0" style={{ color: brandColor }} /> 
-              <span>admin@hitechconstruction.in</span>
+              <span>system@hitechinfraspace.com</span>
             </li>
           </ul>
         </div>
@@ -267,27 +264,26 @@ const App = () => {
   );
 
   function Counter({ target, suffix = "", duration = 2000 }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const [start, setStart] = useState(false);
+    const [count, setCount] = useState(0);
+    const ref = useRef(null);
+    const [start, setStart] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setStart(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 }
-    );
+    useEffect(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            setStart(true);
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.5 }
+      );
 
-    if (ref.current) observer.observe(ref.current);
+      if (ref.current) observer.observe(ref.current);
+      return () => observer.disconnect();
+    }, []);
 
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
+    useEffect(() => {
       if (!start) return;
 
       let startValue = 0;
@@ -307,7 +303,6 @@ const App = () => {
       };
 
       animationFrame = requestAnimationFrame(updateCounter);
-
       return () => cancelAnimationFrame(animationFrame);
     }, [start, target, duration]);
 
@@ -318,245 +313,73 @@ const App = () => {
       </span>
     );
   }
+
   const HomePage = () => (
     <div className="animate-in fade-in duration-700 w-full">
-     {/*} <section className="relative min-h-[500px] md:h-[650px] flex items-center bg-slate-900"> */}
-     {/* <section className="relative w-full min-h-screen flex items-center bg-slate-900 overflow-hidden">
-        <div className="absolute inset-0">
-          <img 
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" 
-            alt="Hi-Tech Site" 
-            className="w-full h-full object-cover opacity-50"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 z-10 w-full py-16 md:py-0">
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-20 md:py-0">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight md:leading-[0.9] tracking-tighter uppercase italic">
-              Building the <span style={{ color: brandColor }}>Next Era</span> of Governance
-            </h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-10 font-medium max-w-xl leading-relaxed">
-              Precision-engineered infrastructure solutions powered by artificial intelligence and BIM Level 3 modeling.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button 
-                onClick={() => setCurrentPage('projects')}
-                className="text-white px-8 py-4 rounded-sm font-black uppercase text-xs tracking-widest flex items-center justify-center transition-all hover:shadow-2xl"
-                style={{ backgroundColor: brandColor }}
-              >
-                Explore Projects <ChevronRight className="ml-2 h-4 w-4" />
-              </button>
-              <button 
-                onClick={() => setIsAiOpen(true)}
-                className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-sm font-black uppercase text-xs tracking-widest hover:bg-white/20 transition-all flex items-center justify-center gap-2"
-              >
-                <Sparkles className="h-4 w-4" /> Ask AI Expert
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>  */}
       <ScrollScrubHero
         brandColor={brandColor}
         onExploreProjects={() => setCurrentPage('projects')}
-        onAskAi={() => setIsAiOpen(true)}
       />
 
       <section className="bg-white py-12 md:py-20 border-b border-slate-100 w-full">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
           {[
-              { label: 'Projects Completed', value: 48, suffix: '+' },
-              { label: 'Years Experience', value: 30, suffix: '+' },
-              { label: 'Projects Executed', value: 85, prefix: '₹', suffix: '+ Crore' },
-              { label: 'Major Safety Incidents', value: 0, suffix: '' }
-            ].map((stat, i) => (
-              <ScrollReveal key={i} delay={i * 100} direction="up">
-                <div className="border-l-2 pl-4 md:pl-8 border-slate-100 hover:border-[#117072] transition-colors duration-300">
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-1 tracking-tighter">
-                    {stat.prefix && stat.prefix}
-                    <Counter target={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-slate-400 text-[8px] md:text-[10px] font-bold uppercase tracking-widest">
-                    {stat.label}
-                  </div>
+            { label: 'Projects Completed', value: 48, suffix: '+' },
+            { label: 'Years Experience', value: 30, suffix: '+' },
+            { label: 'Projects Executed', value: 85, prefix: '₹', suffix: '+ Crore' },
+            { label: 'Major Safety Incidents', value: 0, suffix: '' }
+          ].map((stat, i) => (
+            <ScrollReveal key={i} delay={i * 100} direction="up">
+              <div className="border-l-2 pl-4 md:pl-8 border-slate-100 hover:border-[#117072] transition-colors duration-300">
+                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-1 tracking-tighter">
+                  {stat.prefix && stat.prefix}
+                  <Counter target={stat.value} suffix={stat.suffix} />
                 </div>
-              </ScrollReveal>
+                <div className="text-slate-400 text-[8px] md:text-[10px] font-bold uppercase tracking-widest">
+                  {stat.label}
+                </div>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
+      {/* Numbered 01-05 Capabilities Scrollytelling Showcase */}
+      <CapabilitiesScrollSection brandColor={brandColor} />
+
       {/* Mission Part */}
-        <section className="relative py-16 md:py-24 bg-gradient-to-b from-slate-50 via-white to-slate-100 w-full">
-         <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-2x1 md:text-3xl font-black text-slate-900 uppercase italic tracking-tighter mb-12">
-            Our Mission
-          </h2>
+      <section className="mission-section relative py-16 md:py-24 w-full">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <ScrollReveal direction="up" className="mission-title-reveal">
+            <h2 className="mission-title mb-12">
+              Our Mission
+            </h2>
+          </ScrollReveal>
 
           <ScrollReveal direction="up">
-          <div className="bg-gradient-to-l from-teal-800 to-slate-900 border-4 md:border-8 border-white shadow-1x2 overflow-hidden relative rounded-sm">
-            
-            {/* Subtle Background Icon */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-5">
-              <Target className="h-56 w-56 md:h-72 md:w-72 text-white animate-pulse" />
-            </div>
-
-            <div className="relative z-10 p-8 md:p-14 text-left">
-              <p className="text-white text-[8px] md:text-[12px] font-black uppercase tracking-[0.4em] mb-8 text-center">
-                CORE OBJECTIVES
-              </p>
-
-              <ul className="space-y-5 md:space-y-6 max-w-4xl mx-auto">
-                
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Deliver quality projects within defined timelines and approved budgets.
-                  </p>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Maintain transparency, trust, and long-term partnerships with government authorities.
-                  </p>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Continuously upgrade technology and adopt best practices in infrastructure development.
-                  </p>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Uphold the highest standards of integrity, safety, and regulatory compliance.
-                  </p>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Leverage modern equipment, skilled manpower, and efficient project management systems.
-                  </p>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <span className="text-[#117072] font-black text-lg">▸</span>
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-                    Build sustainable and cost-effective infrastructure that benefits society at large.
-                  </p>
-                </li>
-
-              </ul>
-            </div>
-          </div>
+            <MissionObjectives />
           </ScrollReveal>
-          </div>
-        </section>   
+        </div>
+      </section>   
 
-        {/* Vision Section */}
-        <section className="py-20 md:py-28 bg-white border-t border-slate-100">
-          <div className="max-w-6xl mx-auto px-6">
+      <OurVisionSection />
 
-            {/* Section Label */}
-            <div className="text-center mb-6">
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase italic tracking-tighter">
-                Our Vision
-              </h2>
-            </div>
+      {/* Timeline */}
+      <section>
+        <FounderTimeline/>  
+      </section>
 
-            {/* Main Heading */}
-            <div className="text-center mb-6">
-              <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight tracking-tighter">
-                Building Infrastructure That <span style={{ color: brandColor }}>Shapes Tomorrow</span>
-              </h2>
-            </div>
+      <section className="py-20 md:py-28 bg-white border-t border-slate-100">
+        <div className="max-w-6xl mx-auto px-6">
+          <ClientSection/>
+        </div>
+      </section>
 
-            {/* Subtitle */}
-            <div className="text-center mb-10">
-              <p className="text-lg md:text-2xl font-semibold text-slate-700 max-w-4xl mx-auto">
-                To become a ₹5,600 Cr infrastructure enterprise by 2040, delivering simplified,
-                technology-driven solutions with operational excellence and sustainable impact.
-              </p>
-            </div>
-
-            {/* Accent Line */}
-            <div className="w-24 h-[2px] mx-auto mb-14" style={{ backgroundColor: brandColor }}></div>
-
-            {/* Vision Description */}
-            <ScrollReveal direction="up">
-            <div className="max-w-4xl mx-auto text-slate-600 text-sm md:text-lg leading-relaxed space-y-8">
-
-              <p>
-                We envision establishing a landmark corporate headquarters that reflects our scale,
-                capability, and long-term commitment to infrastructure leadership.
-              </p>
-
-              <p>
-                Our organization will grow into a high-performance team of over 500 skilled
-                professionals aligned with a culture of accountability, innovation, and execution excellence.
-              </p>
-
-              <p>
-                We will integrate advanced technologies and modern sewage and environmental management systems
-                to ensure sustainable, compliant, and future-ready infrastructure solutions.
-              </p>
-
-              <p>
-                A strategic public listing targeted by 2032 will strengthen our capital foundation
-                and accelerate expansion into larger and more complex development sectors.
-              </p>
-
-              <p>
-                HI-Tech will evolve into a recognized and trusted brand within the infrastructure industry,
-                supported by strong governance, consistent delivery, and measurable impact.
-              </p>
-
-              <p>
-                We will establish a structured training academy to institutionalize leadership development,
-                technical upskilling, and continuous professional growth across all levels of the organization.
-              </p>
-
-              <p>
-                Employee welfare will remain central to our growth strategy through comprehensive health coverage,
-                structured skill development, performance-linked incentives, and long-term financial security frameworks.
-              </p>
-
-              <p>
-                We will institutionalize an annual Vision & Excellence Forum to recognize achievement,
-                reinforce company values, and strengthen organizational culture.
-              </p>
-
-              <p>
-                Our long-term expansion will include airport, hospital, and other large-scale public
-                infrastructure projects, strengthening our presence in high-impact development sectors.
-              </p>
-
-            </div>
-            </ScrollReveal>
-
-          </div>
-        </section>
-
-        {/*Timeline */ }
-        <section>
-            <FounderTimeline/>  
-        </section>
-
-        <section className="py-20 md:py-28 bg-white border-t border-slate-100">
-          <div className="max-w-6xl mx-auto px-6">
-            <ClientSection/>
-          </div>
-        </section>
-
-        <section>    
+      <section>    
         <div>
-             <AboutBook />
-          </div>
-        </section>
+          <AboutBook />
+        </div>
+      </section>
     </div>
   );
 
@@ -582,29 +405,6 @@ const App = () => {
     }
   ];
 
-  // const ProjectsPage = () => (
-  //   <div className="animate-in slide-in-from-bottom-4 duration-500 bg-white min-h-screen w-full overflow-hidden">
-  //     <div className="py-16 md:py-24 max-w-7xl mx-auto px-4">
-  //       <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 uppercase italic tracking-tighter mb-12">Mission Critical Portfolio</h1>
-  //       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-  //         {[
-  //           { title: "Water Supply", agency: "Rajkot, Gujarat", img: "Water.jpg" },
-  //           { title: "Sewage System", agency: "Ujjain, MP", img: "/sewer.jpg" }
-  //         ].map((proj, i) => (
-  //           <div key={i} className="relative overflow-hidden aspect-video group cursor-pointer rounded-sm shadow-sm">
-  //             <img src={proj.img} alt={proj.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-  //             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-90"></div>
-  //             <div className="absolute bottom-6 left-6 pr-6">
-  //               <p className="text-white text-[10px] font-bold uppercase tracking-widest opacity-70">{proj.agency}</p>
-  //               <h3 className="text-xl sm:text-2xl font-black text-white uppercase italic tracking-tighter leading-tight">{proj.title}</h3>
-  //             </div>
-  //           </div>
-  //         ))}
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
-
   const ProjectsPage = ({ setSelectedProject, setCurrentPage }) => (
     <div className="bg-white min-h-screen">
       <div className="py-16 max-w-7xl mx-auto px-4">
@@ -615,30 +415,28 @@ const App = () => {
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((proj, idx) => (
             <ScrollReveal key={proj.id} delay={idx * 150} direction="up">
-            <div
-              onClick={() => {
-                setSelectedProject(proj);
-                setCurrentPage("projectDetails");
-              }}
-              className="relative overflow-hidden aspect-video group cursor-pointer rounded-sm shadow-sm hover:shadow-2xl transition-shadow duration-500"
-            >
-              <img
-                src={proj.images[0]}
-                alt={proj.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
-
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="text-xs uppercase tracking-widest opacity-70">
-                  {proj.location}
-                </p>
-                <h3 className="text-2xl font-bold uppercase italic">
-                  {proj.title}
-                </h3>
+              <div
+                onClick={() => {
+                  setSelectedProject(proj);
+                  setCurrentPage("projectDetails");
+                }}
+                className="relative overflow-hidden aspect-video group cursor-pointer rounded-sm shadow-sm hover:shadow-2xl transition-shadow duration-500"
+              >
+                <img
+                  src={proj.images[0]}
+                  alt={proj.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                <div className="absolute bottom-6 left-6 text-white">
+                  <p className="text-xs uppercase tracking-widest opacity-70">
+                    {proj.location}
+                  </p>
+                  <h3 className="text-2xl font-bold uppercase italic">
+                    {proj.title}
+                  </h3>
+                </div>
               </div>
-            </div>
             </ScrollReveal>
           ))}
         </div>
@@ -659,8 +457,6 @@ const App = () => {
 
     return (
       <div className="bg-white min-h-screen animate-in slide-in-from-bottom-4 duration-500">
-
-        {/* HERO SECTION */}
         <div className="relative h-[60vh] w-full overflow-hidden">
           <img
             src={project.images[0]}
@@ -668,24 +464,18 @@ const App = () => {
             style={{ transform: `translateY(${scrollY * 0.3}px)` }}
             className="w-full h-full object-cover transition-transform duration-75 will-change-transform"
           />
-
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-
           <div className="absolute bottom-12 left-8 md:left-16 text-white max-w-3xl">
             <p className="text-xs uppercase tracking-widest opacity-70 mb-2">
               {project.location}
             </p>
-
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase italic tracking-tighter leading-tight">
               {project.title}
             </h1>
           </div>
         </div>
 
-        {/* CONTENT SECTION */}
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-16">
-
-          {/* Back Button */}
           <button
             onClick={() => setCurrentPage("projects")}
             className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-12 hover:opacity-60 transition"
@@ -693,14 +483,11 @@ const App = () => {
             ← Back to Projects
           </button>
 
-          {/* Description */}
           <div className="grid md:grid-cols-3 gap-12 mb-20">
-
             <div className="md:col-span-2">
               <h2 className="text-2xl font-black uppercase italic mb-6">
                 Scope of Work
               </h2>
-
               <p className="text-slate-600 leading-relaxed text-lg">
                 {project.description}
               </p>
@@ -710,24 +497,19 @@ const App = () => {
               <h3 className="text-sm font-bold uppercase tracking-widest mb-4 text-slate-500">
                 Project Info
               </h3>
-
               <p className="text-sm mb-2">
                 <span className="font-semibold">Location:</span> {project.location}
               </p>
-
               <p className="text-sm">
                 <span className="font-semibold">Category:</span> {project.Category}
               </p>
             </div>
-
           </div>
 
-          {/* GALLERY SECTION */}
           <div>
             <h2 className="text-2xl font-black uppercase italic mb-10">
               Work Gallery
             </h2>
-
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
               {project.images.slice(1).map((img, index) => (
                 <div key={index} className="overflow-hidden group">
@@ -741,7 +523,6 @@ const App = () => {
               ))}
             </div>
           </div>
-
         </div>
       </div>
     );
@@ -796,7 +577,6 @@ const App = () => {
     
     return (
       <div className="bg-slate-50 min-h-screen w-full">
-        {/* Header Section */}
         <div className="bg-slate-900 py-16 md:py-24 px-4 text-center border-b-8 border-[#117072] w-full">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase italic tracking-tighter">Core Capabilities</h1>
           <p className="text-slate-400 mt-4 max-w-2xl mx-auto font-medium text-sm md:text-base px-4">Providing the technical backbone for national stability and municipal growth.</p>
@@ -808,25 +588,24 @@ const App = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                 {services.map((service, idx) => (
                   <ScrollReveal key={service.id} delay={idx * 100} direction="up">
-                  <div className="h-full bg-white p-6 md:p-8 shadow-sm border border-slate-200 group hover:border-[#117072] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 rounded-sm">
-                    <div className="p-3 bg-slate-50 rounded w-fit mb-6 text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-colors">
-                      {service.icon}
+                    <div className="h-full bg-white p-6 md:p-8 shadow-sm border border-slate-200 group hover:border-[#117072] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 rounded-sm">
+                      <div className="p-3 bg-slate-50 rounded w-fit mb-6 text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-colors">
+                        {service.icon}
+                      </div>
+                      <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase italic mb-4">{service.title}</h3>
+                      <p className="text-slate-600 text-sm leading-relaxed mb-6">{service.desc}</p>
+                      <button 
+                        onClick={() => getInsight(service.aiPrompt, service.id)}
+                        className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:opacity-70 transition-opacity"
+                        style={{ color: brandColor }}
+                      >
+                        <Sparkles className="h-3 w-3" /> Get Tech Insight
+                      </button>
                     </div>
-                    <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase italic mb-4">{service.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-6">{service.desc}</p>
-                    <button 
-                      onClick={() => getInsight(service.aiPrompt, service.id)}
-                      className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:opacity-70 transition-opacity"
-                      style={{ color: brandColor }}
-                    >
-                      <Sparkles className="h-3 w-3" /> Get Tech Insight
-                    </button>
-                  </div>
                   </ScrollReveal>
                 ))}
               </div>
 
-              {/* AI Analysis Tool */}
               <div className="bg-slate-900 p-6 md:p-10 text-white shadow-2xl relative rounded-sm">
                 <div className="absolute top-0 right-0 p-4 opacity-10">
                   <Sparkles className="h-24 w-24 md:h-32 md:w-32" />
@@ -902,13 +681,164 @@ const App = () => {
     );
   };
 
+  const ContactPage = () => {
+    const [submitted, setSubmitted] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submissionError, setSubmissionError] = useState("");
+
+    const handleSubmit = async (event) => {
+      event.preventDefault();
+      const formElement = event.currentTarget;
+      setSubmitted(false);
+      setSubmissionError("");
+      setIsSubmitting(true);
+      const form = new FormData(formElement);
+      const name = form.get('name');
+      const email = form.get('email');
+      const phone = form.get('phone');
+      const subject = form.get('subject');
+      const message = form.get('message');
+      const webhookUrl = import.meta.env.VITE_CONTACT_WEBHOOK_URL;
+
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify({ name, email, phone, subject, message })
+          });
+          setSubmitted(true);
+          formElement.reset();
+        } catch (error) {
+          setSubmissionError("Your inquiry could not be submitted. Please email system@hitechinfraspace.com.");
+        } finally {
+          setIsSubmitting(false);
+        }
+        return;
+      }
+
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone: ${phone || 'Not provided'}`,
+        '',
+        message
+      ].join('\n');
+
+      window.location.href = `mailto:system@hitechinfraspace.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setSubmitted(true);
+      setIsSubmitting(false);
+    };
+
+    return (
+      <div className="animate-in fade-in duration-500 bg-white w-full">
+        <section className="relative overflow-hidden bg-slate-950 py-16 md:py-24">
+          <div className="absolute inset-0 opacity-10" aria-hidden="true">
+            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full border border-teal-300" />
+            <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full border border-teal-300" />
+          </div>
+          <div className="relative mx-auto max-w-7xl px-4 text-center">
+            <p className="mb-4 text-xs font-black uppercase tracking-[0.35em] text-teal-300">Start a conversation</p>
+            <h1 className="text-4xl font-black uppercase italic tracking-tight text-white md:text-6xl">Contact Us</h1>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+              Discuss a project, request information, or connect with the Hi-Tech Infraspace team.
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 md:grid-cols-[0.8fr_1.2fr] md:py-24">
+          <div className="space-y-5">
+            <div className="border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#117072] text-white">
+                <Mail className="h-5 w-5" />
+              </div>
+              <p className="text-xs font-black uppercase tracking-widest text-slate-400">Email</p>
+              <a className="mt-2 block text-base font-bold text-slate-900 hover:text-[#117072]" href="mailto:system@hitechinfraspace.com">
+                system@hitechinfraspace.com
+              </a>
+            </div>
+
+            <div className="border border-slate-200 bg-slate-50 p-6 shadow-sm">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#117072] text-white">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <p className="text-xs font-black uppercase tracking-widest text-slate-400">Location</p>
+              <p className="mt-2 text-base font-bold text-slate-900">Rajkot, Gujarat, India</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Rajkot%2C%20Gujarat%2C%20India"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#117072]"
+              >
+                View on map <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="border-l-4 border-[#117072] bg-teal-50 p-6">
+              <h2 className="font-black uppercase tracking-tight text-slate-900">Business inquiries</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Share your project scope, location, timeline, and requirements. Our team will respond by email.
+              </p>
+            </div>
+          </div>
+
+          <div className="border border-slate-200 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.08)] md:p-8">
+            <h2 className="mb-7 text-2xl font-black uppercase italic tracking-tight text-slate-900">Send a Message</h2>
+            {submitted && (
+              <div className="mb-6 border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-[#117072]" role="status">
+                {import.meta.env.VITE_CONTACT_WEBHOOK_URL
+                  ? "Thank you. Your inquiry has been submitted."
+                  : "Your email application should now be open with your message ready to send."}
+              </div>
+            )}
+            {submissionError && (
+              <div className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
+                {submissionError}
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <label className="text-xs font-black uppercase tracking-widest text-slate-600">
+                Name *
+                <input name="name" required autoComplete="name" className="mt-2 w-full rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium normal-case tracking-normal text-slate-900 outline-none focus:border-[#117072]" placeholder="Your full name" />
+              </label>
+              <label className="text-xs font-black uppercase tracking-widest text-slate-600">
+                Email *
+                <input name="email" type="email" required autoComplete="email" className="mt-2 w-full rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium normal-case tracking-normal text-slate-900 outline-none focus:border-[#117072]" placeholder="you@company.com" />
+              </label>
+              <label className="text-xs font-black uppercase tracking-widest text-slate-600">
+                Phone
+                <input name="phone" type="tel" autoComplete="tel" className="mt-2 w-full rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium normal-case tracking-normal text-slate-900 outline-none focus:border-[#117072]" placeholder="+91" />
+              </label>
+              <label className="text-xs font-black uppercase tracking-widest text-slate-600">
+                Subject *
+                <select name="subject" required className="mt-2 w-full rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium normal-case tracking-normal text-slate-900 outline-none focus:border-[#117072]">
+                  <option value="">Select a subject</option>
+                  <option value="Project Inquiry">Project Inquiry</option>
+                  <option value="Government Tender / Bid">Government Tender / Bid</option>
+                  <option value="Vendor / Supplier Inquiry">Vendor / Supplier Inquiry</option>
+                  <option value="Career Inquiry">Career Inquiry</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </label>
+              <label className="text-xs font-black uppercase tracking-widest text-slate-600 sm:col-span-2">
+                Message *
+                <textarea name="message" required rows="6" className="mt-2 w-full resize-y rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium normal-case tracking-normal text-slate-900 outline-none focus:border-[#117072]" placeholder="Tell us about your requirement..." />
+              </label>
+              <button type="submit" disabled={isSubmitting} className="flex items-center justify-center gap-2 rounded-sm px-6 py-4 text-sm font-black uppercase tracking-widest text-white shadow-lg transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2" style={{ backgroundColor: brandColor }}>
+                {isSubmitting ? "Submitting..." : "Send Message"} <Send className="h-4 w-4" />
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
   const AboutPage = () => {
     const values = [
-      //{ icon: <Target className="h-6 w-6" />, title: "Quality & Excellence", desc: "We deliver strong, high-standard workmanship that lasts." },
       { icon: <Timer className="h-6 w-6" />, title: "Speed & Agility", desc: "We provide solution every step of, Turning ideas into action efficiently, Adapting quickly to change and uncertainty, We provide solutions with Fast Execution, Thinking beyond fixed patterns and traditional approaches." },
-      //{ icon: <Eye className="h-6 w-6" />, title: "Transparency", desc: "We act honestly and communicate openly in every project." },
       { icon: <ShieldUser className="h-6 w-6" />, title: "Respect & Responsibility", desc: "Treating everyone with fairness and empathy, Active listening, Delivering commitments on time, Being proactive instead of reactive." },
-      //{ icon: <ShieldCheck className="h-6 w-6" />, title: "Safety", desc: "We maintain strict safety standards at every site." },
       { icon: <Handshake className="h-6 w-6" />, title: "Client Value", desc: "Delivering excellence in every interaction, services, Building relationships, not transactions, Putting client needs, goals, and success at the center of every decision." },
       { icon: <Cog className="h-6 w-6" />, title: "Constant Learning & Hard Work", desc: "Believing abilities can be developed through effort and learning, Regularly upgrading professional and personal capabilities, Maintaining consistency in effort and execution, Prioritizing outcomes over excuses." },
       { icon: <Earth className="h-6 w-6" />, title: "Vasudhaiva Kutumbakam", desc: "Understanding and valuing others' perspectives. Working together for mutual growth, We grow together because we belong together." },
@@ -916,7 +846,6 @@ const App = () => {
 
     return (
       <div className="animate-in slide-in-from-bottom-4 duration-500 bg-white w-full">
-        {/* About Hero */}
         <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
           <div className="relative order-2 md:order-1">
             <div className="absolute -top-10 -left-10 w-24 md:w-40 h-24 md:h-40 bg-slate-50 -z-10 rounded-full"></div>
@@ -935,23 +864,19 @@ const App = () => {
               The Hi-Tech <span style={{ color: brandColor }}>Story</span>
             </h2>
             <p className="text-slate-800 leading-relaxed mb-6 text-lg md:text-xl font-semibold">
-              Hi-Tech Construction is a trusted name in government contractirig, delivering high-quality infrastructure and civil engineering works since 1996. Founded by Mr. Chandubhai Patel with a vision to contribute to public development, the company began its journey with its first contract from Rajkot Municipal Corporation. Over the years, we have grown into a reputed contractor, known for timely execution, superior workmanship, and adherence to government standards.
+              Hi-Tech Infraspace is a trusted name in government contracting, delivering high-quality infrastructure and civil engineering works since 1996. Founded by Mr. Chandubhai Patel with a vision to contribute to public development, the company began its journey with its first contract from Rajkot Municipal Corporation. Over the years, we have grown into a reputed contractor, known for timely execution, superior workmanship, and adherence to government standards.
             </p>
             <p className="text-slate-750 leading-relaxed mb-6 text-base md:text-lg font-medium">
-              We specialize in a wide range of projects, including road construction, water supply pipelines, drainage networks, building works, and civil infrastructure. With a strong foundation in technical expertise and a commitment to quality, Hi-Tech Construction has successfully completed numerous projects for municipal corporations, government departments, and public sector undertakings across Gujarat, Madhya Pradesh, Uttar Pradesh.
+              We specialize in a wide range of projects, including road construction, water supply pipelines, drainage networks, building works, and civil infrastructure. With a strong foundation in technical expertise and a commitment to quality, Hi-Tech Infraspace has successfully completed numerous projects for municipal corporations, government departments, and public sector undertakings across Gujarat, Madhya Pradesh, Uttar Pradesh.
             </p>
             <p className="text-slate-700 leading-relaxed mb-6 text-sm md:text-base font-medium">
               Our team consists of experienced engineers, skilled supervisors, and a dedicated workforce who ensure that every project is executed with precision, safety, and sustainability. Backed by modern equipment and robust project management practices, we are capable of handling projects of varying scale and complexity.
             </p>
-            {/* <p className="text-slate-500 leading-relaxed mb-10 text-sm">
-              Today, we are a leading Class-A contractor for the U.S. Federal Government and various State DOTs. We don't just build roads and buildings; we build the digital and physical networks that keep societies functioning.
-            </p> */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-slate-100 pt-8">
               <div>
                 <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">Founder</h4>
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Chandubhai Patel</p>
               </div>
-              
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-slate-100 pt-8">
               <div>
@@ -959,7 +884,7 @@ const App = () => {
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Jaykumar Patel</p>
               </div>
               <div>
-                <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">CEO</h4>
+                <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">CFO</h4>
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Mitesh Patel</p>
               </div>
               <div>
@@ -974,7 +899,6 @@ const App = () => {
           </div>
         </section>
 
-        {/* Mission & Values */}
         <section className="bg-slate-50 py-16 md:py-24 w-full">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-12 md:mb-16">
@@ -984,31 +908,28 @@ const App = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
               {values.map((v, i) => (
                 <ScrollReveal key={i} delay={i * 90} direction="up">
-                <div className="h-full bg-white p-6 md:p-8 border-b-4 border-transparent hover:border-[#117072] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 shadow-sm group text-center rounded-sm">
-                  <div className="mb-6 p-4 bg-slate-50 rounded-full w-fit mx-auto group-hover:bg-[#117072] group-hover:text-white transition-colors" >
-                    {v.icon}
+                  <div className="h-full bg-white p-6 md:p-8 border-b-4 border-transparent hover:border-[#117072] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 shadow-sm group text-center rounded-sm">
+                    <div className="mb-6 p-4 bg-slate-50 rounded-full w-fit mx-auto group-hover:bg-[#117072] group-hover:text-white transition-colors" >
+                      {v.icon}
+                    </div>
+                    <h3 className="text-base md:text-lg font-black text-slate-900 uppercase italic mb-3 tracking-tight">{v.title}</h3>
+                    <p className="text-slate-500 text-[10px] md:text-xs leading-relaxed font-medium">{v.desc}</p>
                   </div>
-                  <h3 className="text-base md:text-lg font-black text-slate-900 uppercase italic mb-3 tracking-tight">{v.title}</h3>
-                  <p className="text-slate-500 text-[10px] md:text-xs leading-relaxed font-medium">{v.desc}</p>
-                </div>
                 </ScrollReveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Departments & Objectives */}        
         <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 text-center w-full">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase italic tracking-tighter mb-14 text-center">
             Departments & Objectives
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {/* Card */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <Building2 className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Project / Operations Department
@@ -1019,12 +940,10 @@ const App = () => {
               </div>
             </div>
 
-            {/* Engineering / Technical Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <Cpu className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Engineering / Technical Department
@@ -1035,12 +954,10 @@ const App = () => {
               </div>
             </div>
 
-            {/* Safety & Compliance Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <ShieldCheck className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Safety & Compliance Department
@@ -1051,12 +968,10 @@ const App = () => {
               </div>
             </div>
 
-            {/* Business Development / Bidding Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <ChartNoAxesCombined className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Business Development / Bidding Department
@@ -1067,12 +982,10 @@ const App = () => {
               </div>
             </div>
 
-            {/* Finance/Accounts Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <Landmark className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Finance/Accounts Department
@@ -1083,12 +996,10 @@ const App = () => {
               </div>
             </div>
 
-            {/* Human Resources & Administration Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <Users className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Human Resources & Administration Department
@@ -1099,12 +1010,10 @@ const App = () => {
               </div>
             </div>
          
-            {/* Procurement/ Materials Department */}
             <div className="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex gap-6 group">
               <div className="p-4 bg-slate-800 rounded-md text-[#117072] group-hover:bg-[#117072] group-hover:text-white transition-all h-fit">
                 <PackageSearch className="h-6 w-6" />
               </div>
-
               <div>
                 <h3 className="text-white text-lg md:text-xl font-black uppercase italic mb-3 tracking-tight">
                   Procurement/ Materials Department
@@ -1115,11 +1024,8 @@ const App = () => {
               </div>
             </div>
           </div>
-
         </section>
 
-        {/* Global Compliance Map Placeholder */}
-        {/* <section className="bg-slate-50 py-16 md:py-24 max-w-7xl mx-auto px-4 text-center w-full"> */}
         <section className="bg-slate-50 py-16 md:py-24 w-full">
          <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase italic tracking-tighter mb-12">Authorized Operational Zones</h2>
@@ -1143,21 +1049,51 @@ const App = () => {
       <main className="w-full pt-20">
         {currentPage === 'home' && <HomePage />}
         {currentPage === 'projects' && (
-              <ProjectsPage
-                setSelectedProject={setSelectedProject}
-                setCurrentPage={setCurrentPage}
-              />
-            )}
+          <ProjectsPage
+            setSelectedProject={setSelectedProject}
+            setCurrentPage={setCurrentPage}
+          />
+        )}
         {currentPage === 'services' && <ServicesPage />}
         {currentPage === 'about' && <AboutPage />}
-         {currentPage === 'projectDetails' && (
-              <ProjectDetailsPage
-                project={selectedProject}
-                setCurrentPage={setCurrentPage}
-              />
-            )}
+        {currentPage === 'contact' && <ContactPage />}
+        {currentPage === 'projectDetails' && (
+          <ProjectDetailsPage
+            project={selectedProject}
+            setCurrentPage={setCurrentPage}
+          />
+        )}
       </main>
       <Footer />
+
+      {/* Floating Bottom Quick-Action Pill Dock */}
+      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-[0_12px_30px_rgba(15,23,42,0.16)]">
+        <button
+          onClick={() => setCurrentPage('projects')}
+          className="quick-action-dock-button px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest text-slate-600 hover:text-[#117072] hover:bg-teal-50 transition-colors"
+        >
+          Projects
+        </button>
+        <button
+          onClick={() => setCurrentPage('services')}
+          className="quick-action-dock-button px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-white/10 transition-colors hidden sm:inline-block"
+        >
+          Services
+        </button>
+        <button
+          onClick={() => setCurrentPage('contact')}
+          className="quick-action-dock-button px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-teal-50 transition-colors hidden md:inline-block"
+        >
+          Contact
+        </button>
+        <button
+          onClick={() => setIsAiOpen(true)}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest text-white shadow-md hover:brightness-110 transition-all"
+          style={{ backgroundColor: brandColor }}
+        >
+          <Sparkles className="h-3.5 w-3.5" /> AI Consultant
+        </button>
+      </div>
 
       {/* --- AI Chat Overlay --- */}
       {isAiOpen && (
