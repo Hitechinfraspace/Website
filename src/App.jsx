@@ -5,7 +5,7 @@ import {
   ShieldCheck, 
   Gavel, 
   Users, 
-  ChevronRight, 
+  ChevronDown,
   Phone, 
   Mail, 
   MapPin, 
@@ -48,12 +48,17 @@ import { ScrollScrubHero, ScrollReveal } from "./ScrollAnimations";
 import CapabilitiesScrollSection from "./CapabilitiesScrollSection";
 import MissionObjectives from "./MissionObjectives";
 import OurVisionSection from "./OurVisionSection";
+import BoardOfDirectors from "./BoardOfDirectors";
+import Cfo from "./Cfo";
+import Ceo from "./Ceo";
 
 const apiKey = ""; // Managed by environment
 
 const App = () => {
   const [currentPage, setCurrentPage] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAboutMenuOpen, setIsAboutMenuOpen] = useState(false);
+  const [isLeadershipMenuOpen, setIsLeadershipMenuOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   
@@ -63,7 +68,16 @@ const App = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     setIsMenuOpen(false);
+    setIsAboutMenuOpen(false);
+    setIsLeadershipMenuOpen(false);
   }, [currentPage]);
+
+  const navigateToLeadership = (page) => {
+    setIsAboutMenuOpen(false);
+    setIsLeadershipMenuOpen(false);
+    setIsMenuOpen(false);
+    setCurrentPage(page);
+  };
 
   // --- Gemini API Logic ---
   const [aiLoading, setAiLoading] = useState(false);
@@ -161,7 +175,7 @@ const App = () => {
           </div>
           
           <div className="hidden lg:flex items-center gap-1">
-            {['home', 'projects', 'services', 'about', 'contact'].map((page) => (
+            {['home', 'projects', 'services'].map((page) => (
               <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
@@ -171,6 +185,65 @@ const App = () => {
                 {page}
               </button>
             ))}
+
+            <div
+              className="navbar-about-dropdown relative"
+              onMouseEnter={() => setIsAboutMenuOpen(true)}
+              onMouseLeave={() => setIsAboutMenuOpen(false)}
+            >
+              <button
+                onClick={() => setIsAboutMenuOpen((open) => !open)}
+                className={`navbar-link ${['about', 'board-of-directors', 'cfo', 'ceo'].includes(currentPage) ? 'navbar-link-active' : ''}`}
+                style={{ color: ['about', 'board-of-directors', 'cfo', 'ceo'].includes(currentPage) ? brandColor : undefined }}
+                aria-haspopup="true"
+                aria-expanded={isAboutMenuOpen}
+              >
+                About
+                <ChevronDown className={`ml-1.5 h-3.5 w-3.5 transition-transform ${isAboutMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isAboutMenuOpen && (
+                <div className="navbar-about-menu absolute right-0 top-[82px] w-60">
+                  <div
+                    className="navbar-leadership-dropdown"
+                    onMouseEnter={() => setIsLeadershipMenuOpen(true)}
+                    onMouseLeave={() => setIsLeadershipMenuOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      className="navbar-leadership-trigger"
+                      aria-haspopup="true"
+                      aria-expanded={isLeadershipMenuOpen}
+                      onClick={() => setIsLeadershipMenuOpen((open) => !open)}
+                    >
+                      Leadership
+                      <ChevronDown className={`h-4 w-4 transition-transform ${isLeadershipMenuOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {isLeadershipMenuOpen && (
+                      <div className="navbar-leadership-menu">
+                        <button type="button" onClick={() => navigateToLeadership('board-of-directors')}>
+                          Board of Directors
+                        </button>
+                        <button type="button" onClick={() => navigateToLeadership('cfo')}>
+                          CFO
+                        </button>
+                        <button type="button" onClick={() => navigateToLeadership('ceo')}>
+                          CEO
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className={`navbar-link ${currentPage === 'contact' ? 'navbar-link-active' : ''}`}
+              style={{ color: currentPage === 'contact' ? brandColor : undefined }}
+            >
+              contact
+            </button>
             <button 
               onClick={() => setIsAiOpen(true)}
               className="navbar-ai-button ml-3 flex items-center gap-2 text-white px-5 py-3 rounded-full whitespace-nowrap"
@@ -191,7 +264,7 @@ const App = () => {
       {isMenuOpen && (
         <div className="navbar-mobile-menu lg:hidden animate-in slide-in-from-top duration-300 overflow-hidden">
           <div className="max-w-[90rem] mx-auto flex flex-col px-4 py-4 space-y-2">
-            {['home', 'projects', 'services', 'about', 'contact'].map((page) => (
+            {['home', 'projects', 'services'].map((page) => (
               <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
@@ -201,6 +274,51 @@ const App = () => {
                 {page}
               </button>
             ))}
+            <div>
+              <button
+                type="button"
+                onClick={() => setIsAboutMenuOpen((open) => !open)}
+                className={`navbar-mobile-link w-full flex items-center justify-between text-left py-3 px-4 rounded-lg ${['about', 'board-of-directors', 'cfo', 'ceo'].includes(currentPage) ? 'bg-teal-50 border-l-4 border-[#117072]' : 'border-l-4 border-transparent text-slate-500'}`}
+                style={{ color: ['about', 'board-of-directors', 'cfo', 'ceo'].includes(currentPage) ? brandColor : '' }}
+                aria-expanded={isAboutMenuOpen}
+              >
+                About
+                <ChevronDown className={`h-4 w-4 transition-transform ${isAboutMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isAboutMenuOpen && (
+                <div className="navbar-mobile-submenu ml-4 mt-1 pl-3 border-l border-slate-200">
+                  <button
+                    type="button"
+                    className="navbar-mobile-leadership-trigger flex w-full items-center justify-between"
+                    onClick={() => setIsLeadershipMenuOpen((open) => !open)}
+                    aria-expanded={isLeadershipMenuOpen}
+                  >
+                    Leadership
+                    <ChevronDown className={`h-4 w-4 transition-transform ${isLeadershipMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {isLeadershipMenuOpen && (
+                    <div className="navbar-mobile-leadership-submenu ml-3 border-l border-slate-200 pl-3">
+                      <button type="button" onClick={() => navigateToLeadership('board-of-directors')}>
+                        Board of Directors
+                      </button>
+                      <button type="button" onClick={() => navigateToLeadership('cfo')}>
+                        CFO
+                      </button>
+                      <button type="button" onClick={() => navigateToLeadership('ceo')}>
+                        CEO
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+            <button
+              onClick={() => setCurrentPage('contact')}
+              className={`navbar-mobile-link text-left py-3 px-4 rounded-lg ${currentPage === 'contact' ? 'bg-teal-50 border-l-4 border-[#117072]' : 'border-l-4 border-transparent text-slate-500'}`}
+              style={{ color: currentPage === 'contact' ? brandColor : '' }}
+            >
+              contact
+            </button>
             <button 
               onClick={() => { setIsAiOpen(true); setIsMenuOpen(false); }}
               className="flex items-center justify-center gap-2 text-white px-4 py-3 rounded-sm shadow-lg w-full"
@@ -872,8 +990,8 @@ const App = () => {
             <p className="text-slate-700 leading-relaxed mb-6 text-sm md:text-base font-medium">
               Our team consists of experienced engineers, skilled supervisors, and a dedicated workforce who ensure that every project is executed with precision, safety, and sustainability. Backed by modern equipment and robust project management practices, we are capable of handling projects of varying scale and complexity.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-slate-100 pt-8">
-              <div>
+            <div id="board-of-directors" className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-slate-100 pt-8 scroll-mt-28">
+              <div className="scroll-mt-28">
                 <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">Founder</h4>
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Chandubhai Patel</p>
               </div>
@@ -883,7 +1001,7 @@ const App = () => {
                 <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">CEO</h4>
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Jaykumar Patel</p>
               </div>
-              <div>
+              <div id="chief-financial-officer" className="scroll-mt-28">
                 <h4 className="font-black text-slate-900 uppercase text-[10px] mb-1">CFO</h4>
                 <p className="text-sm italic font-bold text-[#117072]">Mr. Mitesh Patel</p>
               </div>
@@ -1056,6 +1174,11 @@ const App = () => {
         )}
         {currentPage === 'services' && <ServicesPage />}
         {currentPage === 'about' && <AboutPage />}
+        {currentPage === 'board-of-directors' && (
+          <BoardOfDirectors setCurrentPage={setCurrentPage} brandColor={brandColor} />
+        )}
+        {currentPage === 'cfo' && <Cfo setCurrentPage={setCurrentPage} />}
+        {currentPage === 'ceo' && <Ceo setCurrentPage={setCurrentPage} />}
         {currentPage === 'contact' && <ContactPage />}
         {currentPage === 'projectDetails' && (
           <ProjectDetailsPage
