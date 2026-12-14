@@ -55,7 +55,11 @@ import Ceo from "./Ceo";
 const apiKey = ""; // Managed by environment
 
 const App = () => {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(() => {
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    const requestedPage = new URLSearchParams(window.location.search).get('page');
+    return currentPath === '/jaykumarpatel' || requestedPage === 'ceo' ? 'ceo' : 'home';
+  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAboutMenuOpen, setIsAboutMenuOpen] = useState(false);
   const [isLeadershipMenuOpen, setIsLeadershipMenuOpen] = useState(false);
@@ -70,6 +74,19 @@ const App = () => {
     setIsMenuOpen(false);
     setIsAboutMenuOpen(false);
     setIsLeadershipMenuOpen(false);
+
+    const currentUrl = new URL(window.location.href);
+    if (currentPage === 'ceo') {
+      currentUrl.pathname = '/jaykumarpatel';
+      currentUrl.searchParams.delete('page');
+    } else if (
+      currentUrl.pathname.replace(/\/+$/, '') === '/jaykumarpatel' ||
+      currentUrl.searchParams.get('page') === 'ceo'
+    ) {
+      currentUrl.pathname = '/';
+      currentUrl.searchParams.delete('page');
+    }
+    window.history.replaceState(window.history.state, '', currentUrl);
   }, [currentPage]);
 
   const navigateToLeadership = (page) => {
@@ -353,6 +370,7 @@ const App = () => {
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('projects')}>Projects</li>
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('services')}>Services</li>
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('about')}>About</li>
+            <li><a href="/jaykumarpatel" className="hover:text-white">CEO: Mr. Jaykumar Patel</a></li>
             <li className="hover:text-white cursor-pointer" onClick={() => setCurrentPage('contact')}>Contact Us</li>
           </ul>
         </div>

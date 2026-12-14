@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Globe2 } from 'lucide-react';
 
 const biography = [
@@ -10,8 +10,43 @@ const biography = [
 export default function Ceo({ setCurrentPage }) {
   const [shareMessage, setShareMessage] = useState('');
 
+  useEffect(() => {
+    const title = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const openGraphTitle = document.querySelector('meta[property="og:title"]');
+    const openGraphDescription = document.querySelector('meta[property="og:description"]');
+    const openGraphUrl = document.querySelector('meta[property="og:url"]');
+    const previousDescription = description?.content;
+    const previousCanonical = canonical?.href;
+    const previousOpenGraphTitle = openGraphTitle?.content;
+    const previousOpenGraphDescription = openGraphDescription?.content;
+    const previousOpenGraphUrl = openGraphUrl?.content;
+    const profileUrl = 'https://hitechinfraspace.com/jaykumarpatel';
+    const pageTitle = 'Mr. Jaykumar Patel | Chief Executive Officer of Hi-Tech Infraspace';
+    const pageDescription = 'Meet Mr. Jaykumar Patel, Chief Executive Officer of Hi-Tech Infraspace. Learn about his leadership and work delivering infrastructure projects across Gujarat.';
+
+    document.title = pageTitle;
+    if (description) description.content = pageDescription;
+    if (canonical) canonical.href = profileUrl;
+    if (openGraphTitle) openGraphTitle.content = pageTitle;
+    if (openGraphDescription) openGraphDescription.content = pageDescription;
+    if (openGraphUrl) openGraphUrl.content = profileUrl;
+
+    return () => {
+      document.title = title;
+      if (description && previousDescription !== undefined) description.content = previousDescription;
+      if (canonical && previousCanonical !== undefined) canonical.href = previousCanonical;
+      if (openGraphTitle && previousOpenGraphTitle !== undefined) openGraphTitle.content = previousOpenGraphTitle;
+      if (openGraphDescription && previousOpenGraphDescription !== undefined) {
+        openGraphDescription.content = previousOpenGraphDescription;
+      }
+      if (openGraphUrl && previousOpenGraphUrl !== undefined) openGraphUrl.content = previousOpenGraphUrl;
+    };
+  }, []);
+
   const shareProfile = async () => {
-    const profileUrl = window.location.href;
+    const profileUrl = 'https://hitechinfraspace.com/jaykumarpatel';
 
     if (navigator.share) {
       await navigator.share({
